@@ -13,7 +13,7 @@ if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
 connectDB();
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: process.env.CLIENT_URL}));
 app.use(express.json());
 
 app.get('/', (req, res) => res.json({ message: 'CARELINK API is running' }));
