@@ -1,7 +1,10 @@
 // One axios instance for the whole app. Adds the JWT token automatically.
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL});
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const baseURL = rawApiUrl ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`) : '';
+
+const api = axios.create({ baseURL });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('carelink_token');
